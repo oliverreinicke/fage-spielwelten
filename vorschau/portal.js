@@ -2,8 +2,8 @@
 const pages = "https://oliverreinicke.github.io/fage-spielwelten/";
 const repository = "https://api.github.com/repos/oliverreinicke/fage-spielwelten";
 const catalogPath = "_data/spiele";
-const cacheKey = "fage-spielwelten-catalog-v1";
-const subject = { B4:"Atmung", D2:"Blutentnahme", E1:"Hygiene", H2:"Technologien", H3:"Transporte" };
+const cacheKey = "fage-spielwelten-catalog-" + window.initialGames.map(game=>game.sha).join("-");
+const subject = { A5:"Qualitätssicherung", B4:"Atmung", D2:"Blutentnahme", E1:"Hygiene", H2:"Technologien", H3:"Transporte" };
 const covers = { castle:"../bilder/schloss-zytos.jpg", snake:"assets/snake.webp", flow:"assets/flow.webp", lungs:"assets/station.webp", digital:"assets/digital.webp" };
 const releaseOrder = ["castle","harbor","snake","flow","lungs","digital"];
 const $ = id => document.getElementById(id);

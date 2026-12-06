@@ -102,8 +102,9 @@ jobs:
                       assert monotonic() < deadline, "Die aktuelle Vorschau wurde noch nicht ausgeliefert"
                       sleep(5)
               browser.get(urljoin(base, "vorschau/"))
-              wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, "#gameList .cover-button")) >= 6)
+              wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, "#gameList .cover-button")) >= 7)
               starts = [
+                  ("Sonnenblick – Deine lebendige Station", "#start", "body:has(#welcome[hidden]) #mission-text"),
                   ("Blood Snake", "#startOverlay button", None),
                   ("Dienst auf Station", "button[data-case]", "#home"),
                   ("Digital im Pflegealltag", ".tile[data-action='topic']", "[data-action='submit']"),
@@ -119,7 +120,7 @@ jobs:
                   frames = browser.find_elements(By.CSS_SELECTOR, "#neuheiten #frameBox iframe")
                   assert len(frames) == 1 and frames[0].is_displayed(), title
                   browser.switch_to.frame(frames[0])
-                  button = wait.until(lambda d: next((b for b in d.find_elements(By.CSS_SELECTOR, start) if b.is_displayed()), False))
+                  button = wait.until(lambda d: next((b for b in d.find_elements(By.CSS_SELECTOR, start) if b.is_displayed() and b.is_enabled()), False))
                   browser.execute_script("arguments[0].scrollIntoView({behavior:'instant',block:'center'})", button)
                   button.click()
                   if ready:

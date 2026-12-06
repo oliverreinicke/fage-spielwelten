@@ -1,5 +1,21 @@
 window.initialGames = [
   {
+    "file": "07-sonnenblick.json",
+    "sha": "791a6109f222a6ab192b69604288770e00b6c02b",
+    "addedAt": "2026-12-06T10:00:00Z",
+    "title": "Sonnenblick – Deine lebendige Station",
+    "code": "A5",
+    "topic": "Qualitätssicherung",
+    "format": "3D-Welt",
+    "description": "Übernimm drei Frühdienste auf Station Sonnenblick. Verteile die Pflegeaufträge im Team und dokumentiere den Pflegebedarf von sechs Bewohnerinnen und Bewohnern.",
+    "goal": "Den beobachteten Pflegebedarf und die erbrachten Leistungen nachvollziehbar dokumentieren und die Auswirkungen auf die Datenqualität erklären.",
+    "task": "Übernehmt zu zweit den Frühdienst. Teilt die Aufgaben im Team auf und vergleicht nach der Schicht einen Pflegeauftrag mit dem dazugehörigen Eintrag am Stützpunkt.",
+    "reflection": "Welche Angabe hat euren Pflegeeintrag für die nächste Schicht nachvollziehbar gemacht?",
+    "url": "spiele/sonnenblick.html",
+    "art": "sonnenblick",
+    "cover": "bilder/sonnenblick.webp"
+  },
+  {
     "file": "01-blood-snake.json",
     "sha": "dd518a9c3f7b8eccba166dd96eeb227e7803d956",
     "addedAt": "2026-12-06T04:12:01Z",
