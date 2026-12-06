@@ -80,9 +80,9 @@ jobs:
               wait.until(lambda d: d.find_element(By.ID, "closeDialog").is_displayed())
               print("GTA Transporte öffnet die Einführung zur Mission.", flush=True)
               browser.get(urljoin(base, "schloss-zytos.html"))
+              wait.until(lambda d: d.current_url.split("?")[0].rstrip("/") == "https://oliverreinicke.github.io/schloss-zytos")
+              wait.until(lambda d: d.find_element(By.ID, "play").is_displayed())
               browser.find_element(By.ID, "play").click()
-              wait.until(lambda d: d.find_element(By.ID, "prolog").is_displayed())
-              browser.find_element(By.XPATH, "//button[contains(., 'Zum Tor')]").click()
               wait.until(lambda d: d.find_element(By.ID, "hud").is_displayed() or d.find_element(By.ID,"bootError").is_displayed())
               assert browser.find_element(By.ID, "hud").is_displayed(), browser.find_element(By.ID, "bootError").text
               print("Suche, Unterrichtsidee, Mobilansicht, Blood Snake und der Schlosshof funktionieren.", flush=True)
@@ -113,7 +113,7 @@ jobs:
                   ("Digital im Pflegealltag", ".tile[data-action='topic']", "[data-action='submit']"),
                   ("FLOW – Mission Gefässnetz", "#start", "#pause"),
                   ("GTA Transporte", "#startBtn", "#closeDialog"),
-                  ("Schloss Zytos", "#play", "#prolog, #hud"),
+                  ("Schloss Zytos", "#play", "#hud"),
               ]
               for title, start, ready in starts:
                   cover = browser.find_element(By.CSS_SELECTOR, f"#gameList button[aria-label='{title} starten']")
