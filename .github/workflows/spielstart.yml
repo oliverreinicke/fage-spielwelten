@@ -35,7 +35,7 @@ jobs:
                   return response.read()
 
           options = webdriver.ChromeOptions()
-          for arg in ["--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--window-size=1280,860", "--mute-audio"]:
+          for arg in ["--headless=new", "--force-prefers-reduced-motion", "--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--window-size=1280,860", "--mute-audio"]:
               options.add_argument(arg)
           with webdriver.Chrome(options=options) as browser:
               browser.set_page_load_timeout(90)
@@ -66,7 +66,9 @@ jobs:
               browser.get(urljoin(base, "hinzufuegen.html"))
               for name, value in {"title":"Testspiel","url":"https://example.org/spiel/","code":"D2","topic":"Blut","description":"Beschreibung","goal":"Lernziel","task":"Arbeitsauftrag","reflection":"Transferfrage"}.items():
                   browser.find_element(By.NAME, name).send_keys(value)
-              browser.find_element(By.CSS_SELECTOR, "#entry button").click()
+              submit = browser.find_element(By.CSS_SELECTOR, "#entry button")
+              browser.execute_script("arguments[0].scrollIntoView({behavior:'instant',block:'center'})", submit)
+              submit.click()
               draft_link = browser.find_element(By.ID, "preview-link").get_attribute("href")
               assert "github.com/oliverreinicke/fage-spielwelten/new/main" in draft_link and "90-testspiel.json" in draft_link
               browser.get(urljoin(base, "spiele/blood-snake.html"))
