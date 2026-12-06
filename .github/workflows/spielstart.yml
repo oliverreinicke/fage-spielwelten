@@ -109,7 +109,7 @@ jobs:
                   ("Digital im Pflegealltag", ".tile[data-action='topic']", "[data-action='submit']"),
                   ("FLOW – Mission Gefässnetz", "#start", "#pause"),
                   ("GTA Transporte", "#startBtn", "#closeDialog"),
-                  ("Schloss Zytos", "#play", "#prolog"),
+                  ("Schloss Zytos", "#play", "#prolog, #hud"),
               ]
               for title, start, ready in starts:
                   cover = browser.find_element(By.CSS_SELECTOR, f"#gameList button[aria-label='{title} starten']")
