@@ -57,7 +57,7 @@ window.initialGames = [
     "goal": "Angeborene und erworbene Abwehr unterscheiden und Figuren ihren biologischen Aufgaben zuordnen.",
     "task": "Erkundet das Schloss zu zweit. Notiert nach jeder Begegnung die Figur, ihre Aufgabe im Märchen und ihre Entsprechung im Körper.",
     "reflection": "Was verändert sich bei einer zweiten Begegnung mit demselben Erreger?",
-    "url": "schloss-zytos.html",
+    "url": "https://oliverreinicke.github.io/schloss-zytos/",
     "art": "castle"
   },
   {
