@@ -88,25 +88,40 @@ function showHero(game) {
   $("heroPlay").href=safeUrl(game.url); $("heroPlay").onclick=event=>{event.preventDefault();openPlayer(game);}; $("heroInfo").onclick=()=>showLesson(game);
   for (const el of $("recent").children) el.setAttribute("aria-pressed",String(el.dataset.file===currentFile));
 }
-function renderRecent() {
-  const recent=[...games].sort(newest).slice(0,3);
-  const section=$("neuheiten");section.hidden=!recent.length;
-  if (!recent.length) return;
-  const strip=$("recent");clearArt(strip);strip.replaceChildren();
-  strip.style.gridTemplateColumns="repeat("+recent.length+",minmax(0,1fr))";
-  for (const game of recent) {
-    const el=button("","",()=>{
-      chosenFeature=true;
+const fixedGameFiles = ["01-blood-snake.json","02-gta-transporte.json","03-schloss-zytos.json"];
+
+function fillShowcaseStrip(strip, items, startImmediately) {
+  clearArt(strip);
+  strip.replaceChildren();
+  strip.hidden = items.length === 0;
+  if (!items.length) return;
+  strip.style.gridTemplateColumns = "repeat("+items.length+",minmax(0,1fr))";
+  for (const game of items) {
+    const el = button("","",()=>{
+      chosenFeature = true;
       showHero(game);
-      if (activeGameUrl) openPlayer(game);
+      if (startImmediately || activeGameUrl) openPlayer(game);
     });
-    el.dataset.file=game.file; el.setAttribute("aria-label","Vorschau auswählen – "+game.title);
-    const thumb=node("span","thumb");art(game,thumb);
+    el.dataset.file = game.file;
+    el.setAttribute("aria-label", startImmediately ? game.title+" direkt spielen" : "Vorschau auswählen – "+game.title);
+    const thumb=node("span","thumb");
+    art(game,thumb);
     const label=node("span","recent-text");
     label.append(node("span","recent-name",game.title),node("span","recent-sub",game.code+" · "+game.topic));
-    el.append(thumb,label);strip.append(el);
+    el.append(thumb,label);
+    strip.append(el);
   }
-  showHero((chosenFeature && recent.find(g=>g.file===currentFile))||recent[0]);
+}
+function renderRecent() {
+  const recent = [...games].sort(newest).slice(0,3);
+  $("neuheiten").hidden = !recent.length;
+  if (!recent.length) return;
+  const fixed = fixedGameFiles.map(file=>games.find(game=>game.file===file)).filter(Boolean);
+  const otherNew = recent.filter(game=>!fixedGameFiles.includes(game.file));
+  fillShowcaseStrip($("recent"), otherNew.length===1 && otherNew[0]===recent[0] ? [] : otherNew, false);
+  fillShowcaseStrip($("fixedGames"), fixed, true);
+  $("fixedTitle").hidden = !fixed.length;
+  showHero((chosenFeature && games.find(game=>game.file===currentFile)) || recent[0]);
 }
 function renderFilters() {
   const codes=[...new Set(games.map(g=>g.code))].sort(collator.compare);

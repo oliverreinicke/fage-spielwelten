@@ -103,6 +103,9 @@ jobs:
                       sleep(5)
               browser.get(urljoin(base, "vorschau/"))
               wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, "#gameList .cover-button")) >= 7)
+              fixed = browser.find_elements(By.CSS_SELECTOR, "#fixedGames button")
+              assert [b.get_attribute("aria-label") for b in fixed] == [name+" direkt spielen" for name in ["Blood Snake","GTA Transporte","Schloss Zytos"]]
+              assert browser.find_element(By.LINK_TEXT,"FaGe LAB").get_attribute("href") == "https://fage-lab.ch/"
               starts = [
                   ("Sonnenblick – Deine lebendige Station", "#start", "body:has(#welcome[hidden]) #mission-text"),
                   ("Blood Snake", "#startOverlay button", None),

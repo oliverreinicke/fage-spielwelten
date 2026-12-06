@@ -11,3 +11,5 @@ dialog{background:#1a2120;color:var(--ink);border:1px solid #48514a;border-radiu
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 @media (max-height:560px) and (orientation:landscape){#player{height:96svh;min-height:0}.player-bar{padding:.25rem .6rem}}
+
+.fixed-title{margin:0;padding:.65rem 1rem .15rem;background:#1a2020;color:var(--lime);font:700 .77rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em}#fixedGames{border-top:0}.lab-link{display:flex;align-items:center;color:var(--lime);font-size:.9rem;font-weight:650;white-space:nowrap}.lab-link:hover{text-decoration:underline}
