@@ -1,0 +1,12 @@
+{
+  "title": "Blood Snake",
+  "code": "D2",
+  "topic": "Blut und Blutentnahme",
+  "format": "Arcade",
+  "description": "Sammle Wissenshappen und löse Aufgaben zu Blutbestandteilen, Gerinnung und Blutentnahme.",
+  "goal": "Blutbestandteile ihren Aufgaben zuordnen und Schritte der Gerinnung begründen.",
+  "task": "Spielt zu zweit. Eine Person steuert, die andere begründet die Antwort beim goldenen Wissenshappen. Tauscht danach die Rollen.",
+  "reflection": "Welche Aufgabe hat ein Blutbestandteil, den ihr im Spiel angetroffen habt?",
+  "url": "spiele/blood-snake.html",
+  "art": "snake"
+}

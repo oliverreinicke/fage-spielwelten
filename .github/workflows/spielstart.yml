@@ -1,0 +1,74 @@
+name: Spielstart prüfen
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+permissions: {}
+jobs:
+  start:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Browserprüfung vorbereiten
+        run: python -m pip install --quiet selenium
+      - name: Öffentliche Bibliothek und Spiele prüfen
+        env:
+          BASE_URL: https://oliverreinicke.github.io/fage-spielwelten/
+        run: |
+          python - <<'PY'
+          import hashlib
+          import os
+          from urllib.parse import urljoin
+          from urllib.request import Request, urlopen
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+
+          base = os.environ["BASE_URL"]
+          def get(path):
+              with urlopen(Request(urljoin(base, path), headers={"User-Agent": "FaGe-Spielstart-Test"}), timeout=60) as response:
+                  assert response.status == 200, (path, response.status)
+                  return response.read()
+
+          options = webdriver.ChromeOptions()
+          for arg in ["--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--window-size=1280,860", "--mute-audio"]:
+              options.add_argument(arg)
+          with webdriver.Chrome(options=options) as browser:
+              browser.set_page_load_timeout(90)
+              wait = WebDriverWait(browser, 70)
+              browser.get(base)
+              cards = browser.find_elements(By.CSS_SELECTOR, ".game")
+              assert len(cards) >= 6, "Spiele fehlen im Katalog"
+              for card in cards:
+                  title = card.find_element(By.TAG_NAME, "h3").text
+                  game_url = card.find_element(By.CLASS_NAME, "play-link").get_attribute("href")
+                  data = get(game_url)
+                  assert b"<title" in data.lower(), game_url
+                  print("Spieladresse erreichbar:", title, flush=True)
+                  if title == "Schloss Zytos":
+                      digest = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data).hexdigest()
+                      print("Git-Hash der ausgelieferten Spielfassung:", digest, flush=True)
+                      assert b"document.querySelector" in data and b"{% include zytos/" not in data, "Spieldatei unvollständig"
+              search = browser.find_element(By.ID, "search")
+              search.send_keys("D2")
+              assert {"Blood Snake", "FLOW – Mission Gefässnetz"} <= {card.find_element(By.TAG_NAME,"h3").text for card in cards if card.is_displayed()}
+              search.clear()
+              browser.get(base)
+              browser.find_element(By.CSS_SELECTOR, "[data-open]").click()
+              assert browser.find_element(By.CSS_SELECTOR, "#karte-03-schloss-zytos details").get_attribute("open") is not None
+              browser.set_window_size(390, 844)
+              assert browser.execute_script("return document.documentElement.scrollWidth <= window.innerWidth")
+              browser.set_window_size(1280, 860)
+              browser.get(urljoin(base, "spiele/blood-snake.html"))
+              browser.find_element(By.XPATH, "//button[normalize-space()='Spiel starten']").click()
+              assert not browser.find_element(By.ID, "startOverlay").is_displayed()
+              browser.get(urljoin(base, "schloss-zytos.html"))
+              browser.find_element(By.ID, "play").click()
+              wait.until(lambda d: d.find_element(By.ID, "prolog").is_displayed())
+              browser.find_element(By.XPATH, "//button[contains(., 'Zum Tor')]").click()
+              wait.until(lambda d: d.find_element(By.ID, "hud").is_displayed() or d.find_element(By.ID,"bootError").is_displayed())
+              assert browser.find_element(By.ID, "hud").is_displayed(), browser.find_element(By.ID, "bootError").text
+              print("Suche, Unterrichtsidee, Mobilansicht, Blood Snake und der Schlosshof funktionieren.", flush=True)
+          PY

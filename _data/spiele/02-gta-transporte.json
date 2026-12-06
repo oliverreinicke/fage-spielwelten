@@ -1,0 +1,12 @@
+{
+  "title": "GTA Transporte",
+  "code": "H3",
+  "topic": "Transporte organisieren",
+  "format": "3D-Welt",
+  "description": "Kläre den Transportbedarf, wähle ein Angebot und begleite deine Person durch die Hafenstadt.",
+  "goal": "Für einen fiktiven Fall ein Transportangebot auswählen und die Übergabe vorbereiten.",
+  "task": "Übernehmt eine der fünf Missionen. Haltet vor der Abfahrt fest, welche Angaben und Mitgaben ihr benötigt.",
+  "reflection": "Welche Information war bei der Übergabe für die nächste Fachperson besonders wichtig?",
+  "url": "https://oliverreinicke.github.io/h3-hafenroute/",
+  "art": "harbor"
+}

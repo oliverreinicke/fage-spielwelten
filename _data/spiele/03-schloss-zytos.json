@@ -1,0 +1,12 @@
+{
+  "title": "Schloss Zytos",
+  "code": "E1",
+  "topic": "Immunabwehr",
+  "format": "3D-Welt",
+  "description": "Erkunde die Burg, sprich mit ihren Bewohnern und entdecke die angeborene und erworbene Abwehr.",
+  "goal": "Angeborene und erworbene Abwehr unterscheiden und Figuren ihren biologischen Aufgaben zuordnen.",
+  "task": "Erkundet das Schloss zu zweit. Notiert nach jeder Begegnung die Figur, ihre Aufgabe im Märchen und ihre Entsprechung im Körper.",
+  "reflection": "Was verändert sich bei einer zweiten Begegnung mit demselben Erreger?",
+  "url": "schloss-zytos.html",
+  "art": "castle"
+}
