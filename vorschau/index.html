@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101419">
+<meta name="description" content="Entdecke die neuesten FaGe-Lernspiele oder finde ein Spiel zu deiner Handlungskompetenz.">
+<title>FaGe Spielwelten · Spielbibliothek</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d8f68a'/%3E%3Cpath d='M9 12h14l3 9-6-3h-8l-6 3z' stroke='%23141916' fill='none' stroke-width='2.3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="../bilder/hafen.js"></script>
+<script defer src="games.js"></script>
+<script defer src="portal.js"></script>
+</head>
+<body>
+<a class="skip" href="#sammlung">Zur Spielbibliothek springen</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="gamepad" viewBox="0 0 24 24"><path d="M7.4 5.6h9.2c2 0 3.4 1.7 4.1 4l1.5 6.3c.5 2.3-1.7 3.9-3.6 2.3L15 15.5H9l-3.6 2.7c-1.9 1.6-4.1 0-3.6-2.3l1.5-6.3c.7-2.3 2.1-4 4.1-4Z"/><path d="M6.1 10.6h4.5m-2.2-2.2v4.5"/><circle cx="15.8" cy="10" r=".8" fill="currentColor" stroke="none"/><circle cx="18.3" cy="12" r=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2.5-1.8-5.4-2.3-9-1.5v14c3.6-.8 6.5-.3 9 1.5 2.5-1.8 5.4-2.3 9-1.5v-14c-3.6-.8-6.5-.3-9 1.5Zm0 0v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8c0-.8.8-1.2 1.5-.8l12 7.2c.6.4.6 1.2 0 1.6l-12 7.2c-.7.4-1.5 0-1.5-.8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m13 3 1.6 5.1L19.5 10l-4.9 1.7L13 17l-1.8-5.3L6.5 10l4.7-1.9L13 3Z" fill="currentColor" stroke="none"/><path d="m5 13 .9 3 2.8 1.1-2.8 1L5 21l-.9-2.9-2.8-1 2.8-1.1L5 13Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-6 3-2 2a3.5 3.5 0 0 0 5 5l3-3m0-4 2-2a3.5 3.5 0 0 0-5-5L9 8"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+<header class="top"><div class="topbar wrap">
+<a class="brand" href="#neuheiten" aria-label="FaGe Spielwelten, zur Startseite"><span class="brand-icon"><svg><use href="#gamepad"/></svg></span><span>FaGe <b>Spielwelten</b></span></a>
+<nav aria-label="Hauptnavigation"><a href="#neuheiten" class="nav-item current">Neuheiten</a><a href="#sammlung" class="nav-item">Spielbibliothek</a></nav>
+<button id="teacher" class="teacher"><svg class="ic"><use href="#book"/></svg><span>Für Lehrpersonen</span></button>
+</div></header>
+<main class="wrap">
+<section id="neuheiten" aria-label="Zuletzt hinzugefügte Spiele">
+<div class="showcase" id="coverStage">
+<div id="heroArt" class="hero-art" aria-hidden="true"><img src="../bilder/schloss-zytos.jpg" alt="" fetchpriority="high"></div>
+<div class="hero-shade"></div>
+<div class="hero-body">
+<p class="kicker"><svg class="ic"><use href="#spark"/></svg>Zuletzt hinzugefügt</p>
+<h1 id="heroTitle">Schloss <em>Zytos</em></h1>
+<div class="hero-meta"><span id="heroCode" class="code">E1</span><span id="heroTopic">Immunabwehr</span><span class="meta-dot">·</span><span id="heroFormat">3D-Welt</span></div>
+<p id="heroDescription">Erkunde die Burg, sprich mit ihren Bewohnern und entdecke die angeborene und erworbene Abwehr.</p>
+<div class="actions"><a id="heroPlay" class="primary" href="https://oliverreinicke.github.io/fage-spielwelten/schloss-zytos.html"><svg class="ic"><use href="#play"/></svg>Hier spielen</a><button id="heroInfo" class="secondary"><svg class="ic"><use href="#book"/></svg>Unterrichtsidee</button></div>
+</div>
+</div>
+<section id="player" class="inline-player" aria-labelledby="playerTitle" hidden>
+<div class="player-bar"><div><span class="code" id="playerCode"></span><h2 id="playerTitle"></h2></div>
+<div class="player-actions"><button id="leaveGame" class="return-btn"><svg class="ic"><use href="#grid"/></svg>Zur Spielauswahl</button><button id="full" class="icon-btn" aria-label="Vollbild" title="Vollbild"><svg class="ic"><use href="#expand"/></svg></button><a id="direct" target="_blank" rel="noopener">Im neuen Tab öffnen</a></div></div>
+<div id="frameBox"></div>
+</section>
+<div id="recent" class="recent" role="group" aria-label="Die neuesten Spiele in der Vorschau auswählen"></div>
+</section>
+<section id="sammlung" aria-labelledby="libraryHeading">
+<div class="section-head"><h2 id="libraryHeading">Spielbibliothek</h2><label class="search"><svg class="ic"><use href="#search"/></svg><input type="search" id="query" placeholder="Spiel oder Thema suchen" aria-label="Spiel oder Thema suchen"></label></div>
+<div class="filter-label" id="filterLabel">Nach Handlungskompetenz</div><div id="filters" class="filters" role="group" aria-labelledby="filterLabel"></div>
+<div class="list-meta"><span id="count" role="status"></span><label class="sort">Sortieren nach <select id="sort"><option value="code">Handlungskompetenz</option><option value="new">Neueste zuerst</option><option value="az">Titel A–Z</option></select></label></div>
+<div id="gameList" class="game-list"></div>
+<div id="empty" class="empty" hidden><h3>Keine passenden Spiele</h3><p>Versuche einen anderen Suchbegriff oder wähle alle Handlungskompetenzen.</p><button class="secondary" id="clearFilters">Alle Spiele anzeigen</button></div>
+</section>
+<noscript>Für die interaktive Vorschau bitte JavaScript aktivieren. <a href="https://oliverreinicke.github.io/fage-spielwelten/">Zur bestehenden Spielbibliothek</a></noscript>
+</main>
+<footer><div class="wrap foot"><span class="foot-brand"><svg class="ic"><use href="#gamepad"/></svg> FaGe Spielwelten</span><a href="https://github.com/oliverreinicke/fage-spielwelten" target="_blank" rel="noopener">Projekt auf GitHub</a></div></footer>
+<dialog id="infoDialog" aria-labelledby="infoTitle"><div class="dialog-inner"><button class="icon-btn close" data-close aria-label="Schliessen"><svg class="ic"><use href="#x"/></svg></button><p class="kicker" id="infoKicker"></p><h2 id="infoTitle"></h2><div id="infoBody"></div></div></dialog>
+
+<div id="status" aria-live="polite" class="toast"></div>
+</body></html>

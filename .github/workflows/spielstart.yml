@@ -86,4 +86,36 @@ jobs:
               wait.until(lambda d: d.find_element(By.ID, "hud").is_displayed() or d.find_element(By.ID,"bootError").is_displayed())
               assert browser.find_element(By.ID, "hud").is_displayed(), browser.find_element(By.ID, "bootError").text
               print("Suche, Unterrichtsidee, Mobilansicht, Blood Snake und der Schlosshof funktionieren.", flush=True)
+
+              if os.environ.get("GITHUB_EVENT_NAME") != "push":
+                  browser.get(urljoin(base, "vorschau/"))
+                  wait.until(lambda d: len(d.find_elements(By.CSS_SELECTOR, "#gameList .cover-button")) >= 6)
+                  starts = [
+                      ("Blood Snake", "#startOverlay button", None),
+                      ("Dienst auf Station", "button[data-case]", "#home"),
+                      ("Digital im Pflegealltag", ".tile[data-action='topic']", "[data-action='submit']"),
+                      ("FLOW – Mission Gefässnetz", "#start", "#pause"),
+                      ("GTA Transporte", "#startBtn", "#closeDialog"),
+                      ("Schloss Zytos", "#play", "#prolog"),
+                  ]
+                  for title, start, ready in starts:
+                      cover = browser.find_element(By.CSS_SELECTOR, f"#gameList button[aria-label='{title} starten']")
+                      browser.execute_script("arguments[0].scrollIntoView({behavior:'instant',block:'center'})", cover)
+                      cover.click()
+                      assert browser.find_element(By.ID, "playerTitle").text == title
+                      frames = browser.find_elements(By.CSS_SELECTOR, "#neuheiten #frameBox iframe")
+                      assert len(frames) == 1 and frames[0].is_displayed(), title
+                      browser.switch_to.frame(frames[0])
+                      button = wait.until(lambda d: next((b for b in d.find_elements(By.CSS_SELECTOR, start) if b.is_displayed()), False))
+                      browser.execute_script("arguments[0].scrollIntoView({behavior:'instant',block:'center'})", button)
+                      button.click()
+                      if ready:
+                          wait.until(lambda d: any(e.is_displayed() for e in d.find_elements(By.CSS_SELECTOR, ready)))
+                      else:
+                          wait.until(lambda d: not d.find_element(By.ID, "startOverlay").is_displayed())
+                      browser.switch_to.default_content()
+                      browser.find_element(By.ID, "leaveGame").click()
+                      assert not browser.find_elements(By.CSS_SELECTOR, "#frameBox iframe")
+                      assert browser.find_element(By.ID, "coverStage").is_displayed()
+                      print("Im Vorschaufeld gespielt:", title, flush=True)
           PY
