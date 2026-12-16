@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#172628">
+<link rel="icon" href="data:,">
+<meta name="description" content="Ein virtueller Rundgang durch die Ateliers, den Lichthof und die Lounge Gempen im Haus B.">
+<link rel="preload" as="image" href="./raum00.jpg">
+<title>FaGe Campus · Gempen</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#e6e6de;color:white;-webkit-user-select:none;user-select:none;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+button:focus-visible{outline:3px solid #f5ce79;outline-offset:2px}
+button:hover{background:#ffffff22}button:active{transform:scale(.96)}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+#view{position:fixed;inset:0;width:100%;height:100%;cursor:grab;outline:0}#view:active{cursor:grabbing}
+.glass{background:rgba(18,36,37,.9);box-shadow:0 4px 22px #03171419,0 1px 3px #1c33332b;border:1px solid #ffffff31;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+header{position:fixed;top:max(env(safe-area-inset-top),20px);left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+header>*{pointer-events:auto}
+#brand{display:flex;align-items:center;gap:11px;padding:10px 17px 10px 12px;border-radius:16px}
+#brand svg{width:33px;height:33px;color:#e1eead}
+#brand b{font-size:16px;letter-spacing:-.45px}
+#brand small{font-size:10px;color:#d4e0db;display:block;margin-top:3px;letter-spacing:1.55px;text-transform:uppercase}
+#tools{display:flex;border-radius:30px;padding:4px;align-items:center;gap:1px}
+#tools button,.nav button{height:39px;min-width:39px;border-radius:28px;font-weight:550;font-size:14px}
+#tools #plan{padding:0 15px;background:#deeeab;color:#1c342d;margin-right:3px}#tools #plan:hover{background:#ecfabc}
+#bar{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.nav{pointer-events:auto;display:flex;align-items:center;padding:6px;border-radius:28px;gap:3px}
+#where{min-width:208px;font-weight:540;padding:0 12px;gap:12px;font-size:15px}#where>svg{color:#deeeab;width:18px}#where i{font-style:normal;letter-spacing:.4px;font-size:11px;color:#daeab2}
+#hint{background:#14282bd6;border-radius:30px;color:#f3f6f2;font-size:12px;padding:9px 16px;white-space:nowrap;opacity:1;transition:opacity .45s;box-shadow:0 3px 10px #1226}
+#hint.out{opacity:0}#hint b{color:#e1eead;font-weight:600}
+.card{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);width:min(355px,92vw);max-height:calc(100dvh - 182px);overflow:auto;overscroll-behavior:contain;padding:13px;border-radius:23px;touch-action:pan-y}
+.card h3{margin:7px 9px 11px;font-size:16px;letter-spacing:-.3px}
+#menu button{justify-content:flex-start;width:100%;padding:10px 12px;gap:13px;border-radius:10px;font-size:14px}
+#menu button span{color:#dbe8b5;font-size:12px;font-variant-numeric:tabular-nums}
+#menu button.on{background:#ffffff1e}
+#help{left:auto;right:21px;top:89px;bottom:auto;transform:none;padding:21px;width:min(340px,90vw);font-size:14px;line-height:1.48;max-height:calc(100dvh - 174px)}
+#help h3{margin:0;font-size:20px}#help p{color:#e3eeea;margin:13px 0}#help b{color:#deeeab}
+#help label{display:flex;align-items:center;gap:12px;border-top:1px solid #ffffff38;padding:14px 0 0}input{accent-color:#deeeab;width:100%}
+#close{float:right;border-radius:20px;width:28px;height:28px}
+#pad{display:none;position:fixed;bottom:102px;left:26px;width:104px;height:104px;border-radius:52px;background:#18353244;border:1px solid #ffffffb0;box-shadow:inset 0 0 25px #fff2;align-items:center;justify-content:center;touch-action:none}
+#nub{border-radius:25px;background:#fff9;border:1px solid #fff;width:43px;height:43px;box-shadow:0 0 1px #0004}
+#pins{position:absolute;inset:0;pointer-events:none}#pins button{position:absolute;transform:translate(-50%,-50%);height:32px;min-width:32px;border-radius:22px;color:#fff;font-size:12px;font-weight:600;pointer-events:auto;box-shadow:0 2px 8px #05171944;border:1px solid #ffffffe3;background:#163b39f5;padding:0 9px}
+#pins button:hover,#pins button.sel{background:#dfedae;color:#183534}
+#pins button:hover::after{content:attr(aria-label);position:absolute;top:-36px;background:#173131;color:white;padding:7px 10px;border-radius:10px;z-index:8}
+#pins button:hover{z-index:9}
+#loader{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#142c2d;color:#f3f5ea;z-index:40;font-weight:600;letter-spacing:-.6px;font-size:27px}
+#loader span{font-size:14px;font-weight:400;color:#dcedae;letter-spacing:.23px;margin-top:10px;max-width:360px;padding:0 20px;line-height:1.55}
+[hidden]{display:none!important}
+@media(pointer:coarse){#pad{display:flex}}
+@media(max-width:600px){header{top:12px;left:11px;right:11px}#brand{padding:8px 10px;gap:7px;border-radius:14px}#brand b{font-size:14px}#brand svg{width:24px;height:24px}#brand small{font-size:8px}#tools #plan{padding:0 12px}#plan span,#full{display:none}#tools button{min-width:35px;height:34px}#help{right:10px;top:68px}#bar{bottom:max(15px,env(safe-area-inset-bottom))}#hint{font-size:11px;white-space:normal;width:max-content;max-width:94vw;text-align:center}#pad{bottom:125px;left:19px}#pins button{min-width:25px;height:25px;font-size:10px;padding:0 5px}#where{min-width:185px;max-width:68vw;font-size:14px}.card{bottom:78px}}
+@media(max-height:500px){#pad{bottom:36px}#hint{display:none}header{top:10px}#help{top:64px}#bar{bottom:9px}.card{bottom:65px;max-height:calc(100dvh - 140px)}}
+body[data-mode="3d"] #still,body[data-mode="3d"] #wait{display:none}
+body:not([data-mode="3d"]) #view,body:not([data-mode="3d"]) #pad,body:not([data-mode="3d"]) #tools,body:not([data-mode="3d"]) #pins,body:not([data-mode="3d"]) #hint{display:none}
+#still{position:fixed;inset:0;object-fit:cover;width:100%;height:100%}
+#wait{display:flex;gap:10px;align-items:center;border-radius:26px;padding:8px 14px;min-height:42px;font-size:14px}
+#retry{padding:7px 12px;border-radius:24px;background:#deeeab;color:#173331}
+body[data-mode="loading"] #wait:before{content:"";width:14px;height:14px;border-radius:100%;border:2px solid #ffffff52;border-top-color:#deeeab;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#help{font-size:16px}
+#menu button span,#brand small,#where i{font-size:12px}
+#hint{font-size:14px}
+#infoLine{font-size:14px;padding:9px 18px;border-radius:24px}
+#wait{max-width:55vw}
+@media(max-width:580px){#wait{flex-direction:column;gap:4px;text-align:center;font-size:12px;min-height:34px;max-width:49vw;padding:7px 10px}#brand small{font-size:9px}#infoLine{max-width:91vw;text-align:center}#hint{font-size:12px}#where{white-space:normal;line-height:1.2}}
+</style>
+<body data-mode="loading"><img id="still" src="./raum00.jpg" alt="Lichthof des 3D-Modells" fetchpriority="high">
+<canvas id="view" tabindex="0" aria-label="Begehbares Schulmodell"></canvas>
+<div id="pins" hidden></div>
+<header>
+<div id="brand" class="glass"><svg viewBox="0 0 36 36" stroke-width="1.9"><path d="M3 28V11L18 4l15 7v17l-15 5zM3 11l15 6 15-6M18 17v16M8 29V16l5 2v13M23 31V19l5-2v12M11 8l15 6"/></svg><div><b>FaGe Campus</b><small>Haus B · Gempen</small></div></div>
+<div id="wait" class="glass"><span role="status" id="msg">3D wird geladen …</span><button id="retry" hidden>3D starten</button></div>
+<div id="tools" class="glass">
+<button id="plan" title="3D-Grundriss (M)" aria-label="3D-Grundriss"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM11 3v7H3m9 11v-6h4m5-6h-5"/></svg><span>Grundriss</span></button>
+<button id="full" title="Vollbild (F)" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+<button id="how" title="Steuerung und Licht" aria-label="Steuerung und Licht"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3c-1.4 1-2 1.4-2 2.7M12 17h.01"/></svg></button>
+</div>
+</header>
+<div id="pad"><div id="nub"></div></div>
+<div id="bar">
+<div id="infoLine" class="glass" hidden></div><div id="hint"></div>
+<div class="glass nav">
+<button id="back" title="Vorheriger Ort" aria-label="Vorheriger Ort"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+<button id="where" aria-expanded="false" title="Alle Orte"><i>01</i><span>Lichthof</span><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button>
+<button id="next" title="Nächster Ort" aria-label="Nächster Ort"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+</div></div>
+<div id="menu" class="glass card" hidden></div>
+<div id="help" class="glass card" hidden>
+<button id="close" aria-label="Schliessen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+<h3>Das Haus erkunden</h3>
+<p>Ziehe im Bild, um dich umzusehen. Mit <b>W A S D</b> gehst du, mit <b>Umschalt</b> läufst du schneller. Die Pfeiltasten bewegen dich vor und zurück und drehen den Blick.</p>
+<p>Am Touchscreen steuerst du mit dem Kreis links. Ziehe mit dem zweiten Finger zum Umsehen.</p>
+<p>Wähle unten einen Ort oder öffne mit <b>M</b> den Grundriss. Dort kannst du das Modell drehen, mit dem Mausrad zoomen und eine Nummer auswählen.</p>
+<p>Die Masse und Raumzuordnungen sind aus dem Rundgang geschätzt.</p>
+<label>Licht<input type="range" min="80" max="125" value="100" id="light" aria-label="Helligkeit in allen Räumen"></label><button id="photos" style="border:1px solid #ffffff54;padding:9px 15px;margin-top:15px;border-radius:22px">Bildansichten öffnen</button>
+</div>
+<script src="./start.js"></script>
+</body></html>
