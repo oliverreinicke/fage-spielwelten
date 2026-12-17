@@ -1,8 +1,8 @@
 (()=>{
 const $=id=>document.getElementById(id),places=[
- ["Lichthof",2.68,5.95,-0.405,0.143],
- ["Eingang",-21.22,17.15,0,-0.09],
+ ["Eingang",-21.25,15.37,0,-0.114],
  ["Glasgang",-17.1,7.85,1.57,-0.055],
+ ["Lichthof",2.68,5.95,-0.405,0.069],
  ["Atelier 5",-0.13,10.51,-2.81,-0.14],
  ["Tribüne am Gründach",4.23,13.56,1.445,-0.141],
  ["Lounge Gempen",13.91,4.53,-0.55,-0.125],
@@ -23,7 +23,7 @@ function show(i){
  let name=places[at][0];
  $('where').querySelector('span').textContent=name;
  $('where').querySelector('i').textContent=String(at+1).padStart(2,'0');
- $('still').src='./raum'+String(at).padStart(2,'0')+'.jpg';
+ $('still').src='./raum'+String(at).padStart(2,'0')+'.jpg?v=licht17';
  $('still').alt='3D-Ansicht · '+name;
  picker.hidden=true;
  $('where').ariaExpanded='false';
@@ -60,7 +60,7 @@ const canvas=$('view');
 const fail=err=>{console.error(err);still('3D ist gerade nicht verfügbar. Du kannst alle 13 Orte als Bilder ansehen.')};
 canvas.addEventListener('webglcontextlost',()=>fail('WebGL'));
 let timer=setTimeout(()=>{$('msg').textContent='3D lädt · Orte schon wählbar'},10500);
-Promise.all([import('./rundgang.js'),fetch('./campus.bin')]).then(async ([viewer,response])=>{
+Promise.all([import('./rundgang.js?v=licht17'),fetch('./campus.bin')]).then(async ([viewer,response])=>{
  if(!response.ok)throw Error('Modell fehlt');
  const source=new Uint8Array(await response.arrayBuffer());
  const data=source[0]===31 && source[1]===139 ? await new Response(new Blob([source]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : source.buffer;

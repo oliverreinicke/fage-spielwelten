@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#172628">
 <link rel="icon" href="data:,">
 <meta name="description" content="Ein virtueller Rundgang durch die Ateliers, den Lichthof und die Lounge Gempen im Haus B.">
-<link rel="preload" as="image" href="./raum00.jpg">
+<link rel="preload" as="image" href="./raum00.jpg?v=licht17">
 <title>FaGe Campus · Gempen</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#e6e6de;color:white;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -64,7 +64,7 @@ body[data-mode="loading"] #wait:before{content:"";width:14px;height:14px;border-
 #wait{max-width:55vw}
 @media(max-width:580px){#wait{flex-direction:column;gap:4px;text-align:center;font-size:12px;min-height:34px;max-width:49vw;padding:7px 10px}#brand small{font-size:9px}#infoLine{max-width:91vw;text-align:center}#hint{font-size:12px}#where{white-space:normal;line-height:1.2}}
 </style>
-<body data-mode="loading"><img id="still" src="./raum00.jpg" alt="Lichthof des 3D-Modells" fetchpriority="high">
+<body data-mode="loading"><img id="still" src="./raum00.jpg?v=licht17" alt="Eingang Haus B" fetchpriority="high">
 <canvas id="view" tabindex="0" aria-label="Begehbares Schulmodell"></canvas>
 <div id="pins" hidden></div>
 <header>
@@ -81,7 +81,7 @@ body[data-mode="loading"] #wait:before{content:"";width:14px;height:14px;border-
 <div id="infoLine" class="glass" hidden></div><div id="hint"></div>
 <div class="glass nav">
 <button id="back" title="Vorheriger Ort" aria-label="Vorheriger Ort"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
-<button id="where" aria-expanded="false" title="Alle Orte"><i>01</i><span>Lichthof</span><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button>
+<button id="where" aria-expanded="false" title="Alle Orte"><i>01</i><span>Eingang</span><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button>
 <button id="next" title="Nächster Ort" aria-label="Nächster Ort"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
 </div></div>
 <div id="menu" class="glass card" hidden></div>
@@ -94,5 +94,5 @@ body[data-mode="loading"] #wait:before{content:"";width:14px;height:14px;border-
 <p>Die Masse und Raumzuordnungen sind aus dem Rundgang geschätzt.</p>
 <label>Licht<input type="range" min="80" max="125" value="100" id="light" aria-label="Helligkeit in allen Räumen"></label><button id="photos" style="border:1px solid #ffffff54;padding:9px 15px;margin-top:15px;border-radius:22px">Bildansichten öffnen</button>
 </div>
-<script src="./start.js"></script>
+<script src="./start.js?v=licht17"></script>
 </body></html>
